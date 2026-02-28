@@ -1,0 +1,447 @@
+/* ============================================================
+   GESTIONALE ASD ETNABIKELAND - Custom CSS
+   ============================================================ */
+
+:root {
+    --sidebar-width: 230px;
+    --sidebar-bg: #0f1623;
+    --sidebar-hover: rgba(255, 255, 255, 0.08);
+    --sidebar-active: #2563eb;
+    --topbar-height: 52px;
+    --primary: #2563eb;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --warning: #d97706;
+    --info: #0891b2;
+    --card-shadow: 0 1px 3px rgba(0, 0, 0, .08), 0 4px 12px rgba(0, 0, 0, .06);
+    --border-radius: 10px;
+    --font: 'Inter', system-ui, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 11px;
+    /* Riduce globalmente l'interfaccia basata su Bootstrap (default 16px -> 14px -> 13px -> 11px) per una massima compattezza */
+}
+
+body {
+    font-family: var(--font);
+    background: #f1f5f9;
+    color: #1e293b;
+    display: flex;
+    min-height: 100vh;
+    font-size: 0.85rem;
+    overflow-x: hidden;
+}
+
+/* ---- SIDEBAR ---- */
+.sidebar {
+    width: var(--sidebar-width);
+    height: 100vh;
+    background: var(--sidebar-bg);
+    color: #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 1000;
+    transition: width 0.3s ease;
+    overflow: hidden;
+}
+
+.sidebar.collapsed {
+    width: 0;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+
+.sidebar-logo {
+    width: 32px;
+    height: 32px;
+    background: var(--primary);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.brand-name {
+    font-size: 1rem;
+    font-weight: 700;
+    display: block;
+    white-space: nowrap;
+}
+
+.brand-sub {
+    font-size: 0.7rem;
+    color: #94a3b8;
+    display: block;
+}
+
+.anno-switcher {
+    padding: 8px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, .06);
+}
+
+.sidebar-nav {
+    flex: 1;
+    padding: 8px;
+    overflow-y: auto;
+}
+
+/* Custom scrollbar per la sidebar */
+.sidebar-nav::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar-nav::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.nav-section-label {
+    font-size: 0.55rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #64748b;
+    padding: 10px 8px 2px;
+    font-weight: 600;
+}
+
+.sidebar-nav .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 8px;
+    border-radius: 6px;
+    color: #cbd5e1;
+    font-size: 0.82rem;
+    font-weight: 500;
+    transition: all 0.2s;
+    white-space: nowrap;
+    margin-bottom: 1px;
+}
+
+.sidebar-nav .nav-link:hover {
+    background: var(--sidebar-hover);
+    color: #fff;
+}
+
+.sidebar-nav .nav-link.active {
+    background: var(--primary);
+    color: #fff;
+}
+
+.sidebar-footer {
+    padding: 10px 14px;
+    border-top: 1px solid rgba(255, 255, 255, .08);
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #cbd5e1;
+    margin-bottom: 8px;
+}
+
+/* ---- MAIN CONTENT ---- */
+.main-content {
+    margin-left: var(--sidebar-width);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    transition: margin-left 0.3s ease;
+}
+
+.main-content.expanded {
+    margin-left: 0;
+}
+
+/* ---- CONTENT WRAPPER ---- */
+.content-wrapper {
+    max-width: 1500px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* ---- TOPBAR ---- */
+.topbar {
+    height: 45px;
+    background: #fff;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.topbar-title {
+    flex: 1;
+}
+
+.btn-sidebar-toggle {
+    color: #475569;
+    padding: 4px 8px;
+}
+
+/* ---- CARDS ---- */
+.card {
+    border: none;
+    border-radius: var(--border-radius);
+    box-shadow: var(--card-shadow);
+    background: #fff;
+}
+
+.card-header {
+    background: transparent;
+    border-bottom: 1px solid #f1f5f9;
+    padding: 10px 14px;
+    font-weight: 600;
+}
+
+/* ---- KPI CARDS (Dashboard) ---- */
+.kpi-card {
+    border-radius: var(--border-radius);
+    padding: 12px 15px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+}
+
+.kpi-card .kpi-icon {
+    font-size: 2rem;
+    opacity: 0.2;
+    position: absolute;
+    right: 15px;
+    top: 15px;
+}
+
+.kpi-card .kpi-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.85;
+    margin-bottom: 4px;
+}
+
+.kpi-card .kpi-value {
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.kpi-card .kpi-sub {
+    font-size: 0.78rem;
+    opacity: 0.8;
+    margin-top: 4px;
+}
+
+.kpi-cassa {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+}
+
+.kpi-banca {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+}
+
+.kpi-paypal {
+    background: linear-gradient(135deg, #7c3aed, #6d28d9);
+}
+
+.kpi-qss {
+    background: linear-gradient(135deg, #d97706, #b45309);
+}
+
+.kpi-totale {
+    background: linear-gradient(135deg, #0891b2, #0e7490);
+}
+
+/* ---- TABELLE ---- */
+.table-asd {
+    font-size: 0.78rem;
+}
+
+.table-asd thead th {
+    background: #f8fafc;
+    font-weight: 600;
+    color: #475569;
+    border-bottom: 2px solid #e2e8f0;
+    padding: 4px 6px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.table-asd tbody tr:hover {
+    background: #f8fafc;
+}
+
+.badge-entrata {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.badge-uscita {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.badge-neutro {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+/* ---- IMPORTI ---- */
+.importo-positivo {
+    color: #16a34a;
+    font-weight: 600;
+}
+
+.importo-negativo {
+    color: #dc2626;
+    font-weight: 600;
+}
+
+.importo-zero {
+    color: #94a3b8;
+}
+
+/* ---- FORM ---- */
+.form-label {
+    font-weight: 500;
+    font-size: 0.78rem;
+    color: #374151;
+}
+
+.form-control,
+.form-select {
+    border-radius: 6px;
+    border-color: #e2e8f0;
+    font-size: 0.95rem;
+    /* rispetto al root scalato questo è circa 10px */
+    padding: 0.3rem 0.6rem;
+    min-height: 28px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, .15);
+}
+
+/* ---- BUTTONS ---- */
+.btn {
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.3rem 0.75rem;
+}
+
+.btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+/* ---- PAGE HEADER ---- */
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.page-header h4 {
+    margin: 0;
+    font-weight: 700;
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 0;
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    .sidebar.open {
+        width: var(--sidebar-width);
+    }
+
+    .kpi-value {
+        font-size: 1.3rem;
+    }
+}
+
+/* ---- STATO BADGE ---- */
+.stato-confermato {
+    color: #16a34a;
+}
+
+.stato-in_attesa {
+    color: #d97706;
+}
+
+.stato-annullato {
+    color: #dc2626;
+    text-decoration: line-through;
+}
+
+/* ---- LOGIN PAGE ---- */
+.login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0f1623 0%, #1e3a5f 100%);
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    border-radius: 16px;
+    padding: 40px;
+    background: #fff;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, .3);
+}
+
+.login-logo {
+    width: 64px;
+    height: 64px;
+    background: var(--primary);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: #fff;
+    margin: 0 auto 20px;
+}

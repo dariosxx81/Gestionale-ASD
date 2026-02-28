@@ -1,0 +1,11 @@
+# Apache .htaccess - Gestionale ASD
+# Minimizzato per massima compatibilità con Plesk
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+</IfModule>
+
+# Header protettivi base
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+</IfModule>
